@@ -66,7 +66,7 @@ python advanced_fraud_backend.py
 
 **Output:**
 ```
- * Running on http://0.0.0.0:5000
+ * Running on http://127.0.0.1:5001
  * WARNING in app.run(): This is a development server
 ```
 
@@ -139,7 +139,7 @@ Navigate to: **http://localhost:3000**
 
 ### 1. Validate Card
 ```bash
-curl -X POST http://localhost:5000/api/validate-card \
+curl -X POST http://localhost:5001/api/validate-card \
   -H "Content-Type: application/json" \
   -d '{
     "cardNumber": "4532123456789010",
@@ -160,7 +160,7 @@ curl -X POST http://localhost:5000/api/validate-card \
 
 ### 2. Detect Fraud
 ```bash
-curl -X POST http://localhost:5000/api/detect-fraud \
+curl -X POST http://localhost:5001/api/detect-fraud \
   -H "Content-Type: application/json" \
   -d '{
     "cardNumber": "4532123456789010",
@@ -215,7 +215,7 @@ curl -X POST http://localhost:5000/api/detect-fraud \
 
 ### 3. Analyze Pattern
 ```bash
-curl -X POST http://localhost:5000/api/analyze-pattern \
+curl -X POST http://localhost:5001/api/analyze-pattern \
   -H "Content-Type: application/json" \
   -d '{
     "transactions": [
@@ -334,17 +334,10 @@ Probability: 45-65%
 
 ## 🚀 DEPLOYMENT
 
-### Docker
-```bash
-docker build -t sparkov-advanced .
-docker run -p 5000:5000 sparkov-advanced
-```
+### Local preview
 
-### Heroku
-```bash
-git push heroku main
-heroku open
-```
+Follow the [local demo instructions](README.md#local-demo) to run the API on port 5001 and serve the HTML interface on port 8080. The browser uses a loopback API URL. For hosted use, configure the browser to reach your own HTTPS API first.
+
 
 ### AWS
 ```bash
